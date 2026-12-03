@@ -34,7 +34,9 @@ O cabeçalho usa a logo da Pokédex. O catálogo possui busca, filtro por tipo e
 
 ### Ficha detalhada de um Pokémon
 
-![Ficha detalhada real do Charizard](docs/screenshots/ficha-charizard.png)
+| Charizard | Blastoise |
+| --- | --- |
+| ![Ficha detalhada real do Charizard](docs/screenshots/ficha-charizard.png) | ![Ficha detalhada real do Blastoise](docs/screenshots/ficha-blastoise.png) |
 
 Os prints reais ficam dentro de `docs/screenshots/`, para aparecerem no VS Code e também quando o projeto for publicado em um repositório Git. Os SVGs antigos foram mantidos apenas como referência histórica e não são mais usados nesta documentação.
 
