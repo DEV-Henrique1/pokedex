@@ -26,17 +26,29 @@ O cabeçalho usa a logo da Pokédex. O catálogo possui busca, filtro por tipo e
 
 ### Catálogo no modo claro
 
-![Catálogo da Pokédex no modo claro](docs/screenshots/catalogo-claro.svg)
+![Catálogo real da Pokédex no modo claro](docs/screenshots/catalogo-claro.png)
 
 ### Catálogo no modo escuro
 
-![Catálogo da Pokédex no modo escuro](docs/screenshots/catalogo-escuro.svg)
+![Catálogo real da Pokédex no modo escuro](docs/screenshots/catalogo-escuro.png)
 
 ### Ficha detalhada de um Pokémon
 
-![Ficha detalhada do Charizard](docs/screenshots/ficha-pokemon.svg)
+![Ficha detalhada real do Charizard](docs/screenshots/ficha-charizard.png)
 
-Os prints ficam dentro de `docs/screenshots/`, para aparecerem no VS Code e também quando o projeto for publicado em um repositório Git.
+### Visão completa do catálogo no modo escuro
+
+![Catálogo completo no modo escuro](docs/screenshots/catalogo-escuro-completo.png)
+
+### Detalhe visual do destaque da página
+
+![Destaque do Pikachu](docs/screenshots/detalhe-hero-pikachu.png)
+
+### README com os prints publicados
+
+![README com prints reais da aplicação](docs/screenshots/readme-com-prints.png)
+
+Os prints reais ficam dentro de `docs/screenshots/`, para aparecerem no VS Code e também quando o projeto for publicado em um repositório Git. Os SVGs antigos foram mantidos apenas como referência histórica e não são mais usados nesta documentação.
 
 ## Arquitetura
 
