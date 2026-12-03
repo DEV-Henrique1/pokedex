@@ -1,43 +1,76 @@
 # Pokédex de Kanto
 
-A Pokédex apresenta os 151 Pokémon de Kanto. Abra `dist/index.html` no navegador para executar o projeto. HTML, CSS e JavaScript são entregues diretamente, inclusive quando a página é aberta como arquivo local.
+Uma Pokédex web responsiva para explorar os 151 Pokémon da região de Kanto. A aplicação apresenta imagens, tipos, atributos base, habilidades e fraquezas calculadas a partir das relações de dano.
 
-## Planejamento e arquitetura
+## Como executar
 
-| Etapa | Implementação | Critério de aceite |
-| --- | --- | --- |
-| 1. Separar responsabilidades | Isolar catálogo, acesso à API, regras de combate e apresentação | As chamadas HTTP ficam em um serviço. O domínio calcula fraquezas sem acessar a rede ou a página. |
-| 2. Integrar o catálogo | Mostrar a lista local imediatamente e reconciliar nomes, números e ordem com a PokéAPI | A busca e o filtro funcionam enquanto o catálogo carrega. |
-| 3. Preencher a ficha | Consultar cada Pokémon ao abrir sua ficha. Consultar as relações defensivas de seus tipos | A ficha apresenta imagem, tipos, seis atributos, habilidades ocultas identificadas e multiplicadores de fraqueza. |
-| 4. Tratar lentidão e falhas | Compartilhar requisições simultâneas, guardar resultados por sete dias e permitir nova tentativa | Falhas preservam os dados disponíveis. Abrir outra ficha durante uma consulta mantém os dados do Pokémon selecionado. |
+Abra `dist/index.html` no navegador. O projeto também pode ser aberto diretamente no VS Code pela pasta `pokedex`.
 
-### Organização do código
+Com internet disponível, a aplicação consulta a PokéAPI para atualizar o catálogo e preencher as fichas. Quando a rede falha, o catálogo local continua permitindo busca e filtragem.
 
-| Arquivo em `dist/` | Responsabilidade |
+## Recursos
+
+- Busca por nome ou número da Pokédex.
+- Filtro por tipo.
+- Paginação do catálogo.
+- Ficha detalhada com imagem, tipos, atributos e habilidades.
+- Fraquezas calculadas para Pokémon com um ou dois tipos.
+- Habilidades ocultas identificadas.
+- Modo claro e modo escuro com preferência salva no navegador.
+- Cache local das respostas da API por sete dias.
+- Catálogo de reserva para uso offline.
+
+## Visual da aplicação
+
+O cabeçalho usa a logo da Pokédex. O catálogo possui busca, filtro por tipo e cartões coloridos. O botão de tema alterna entre os modos claro e escuro, preservando a leitura dos nomes e números.
+
+### Catálogo no modo claro
+
+![Catálogo da Pokédex no modo claro](docs/screenshots/catalogo-claro.svg)
+
+### Catálogo no modo escuro
+
+![Catálogo da Pokédex no modo escuro](docs/screenshots/catalogo-escuro.svg)
+
+### Ficha detalhada de um Pokémon
+
+![Ficha detalhada do Charizard](docs/screenshots/ficha-pokemon.svg)
+
+Os prints ficam dentro de `docs/screenshots/`, para aparecerem no VS Code e também quando o projeto for publicado em um repositório Git.
+
+## Arquitetura
+
+| Arquivo ou pasta | Responsabilidade |
 | --- | --- |
-| `index.html` e `style.css` | Estrutura e aparência da página |
-| `app.js` | Inicialização, catálogo, busca, filtro e paginação |
-| `services/pokeapi.js` | Consultas HTTP, normalização dos dados, tempo limite e cache |
-| `domain/types.js` | Dicionário de tipos e cálculo dos multiplicadores de dano |
-| `data/kanto.js` | Catálogo de reserva, tipos para filtrar os cartões e fichas básicas dos nove iniciais e suas evoluções |
-| `ui/common.js` e `ui/detail.js` | Imagens, etiquetas e apresentação da ficha |
+| `dist/index.html` e `dist/style.css` | Estrutura e aparência da aplicação. |
+| `dist/app.js` | Inicialização, busca, filtro, paginação e alternância de tema. |
+| `dist/services/pokeapi.js` | Requisições HTTP, normalização, cache e tratamento de falhas. |
+| `dist/domain/types.js` | Tipos, relações defensivas e cálculo de multiplicadores. |
+| `dist/data/kanto.js` | Catálogo de reserva para a primeira renderização e uso offline. |
+| `dist/ui/` | Elementos compartilhados e ficha detalhada. |
+| `tests/pokeapi.test.cjs` | Testes do serviço da API e das regras de fraqueza. |
+| `docs/screenshots/` | Imagens usadas nesta documentação. |
 
-### Contrato com a PokéAPI
+## Integração com a PokéAPI
 
-| Recurso em `https://pokeapi.co/api/v2/` | Uso |
+| Endpoint | Uso |
 | --- | --- |
-| `pokedex/kanto/` | Lista regional, ordem e identificadores das espécies |
-| `pokemon/{id}/` | Tipos ordenados por slot, ilustração, habilidades e atributos identificados pelo nome |
-| `type/{nome}/` | Relações de dano recebido em dobro, pela metade ou nulo |
+| `pokedex/kanto/` | Lista regional, ordem e identificadores das espécies. |
+| `pokemon/{id}/` | Tipos, imagem, habilidades e atributos base. |
+| `type/{nome}/` | Relações de dano recebido em dobro, pela metade ou nulo. |
 
-O catálogo usa um índice local de tipos para permitir filtragem imediata sem baixar 151 fichas na abertura. A ficha usa os tipos retornados pela API. O cálculo multiplica as relações dos tipos defensores e exibe os resultados maiores que 1. As fraquezas correspondem aos tipos atuais da espécie e desconsideram habilidades, itens e efeitos de batalha.
-
-As respostas normalizadas ficam em memória e, quando disponível, no armazenamento local do navegador. Após sete dias o serviço tenta renová-las. Em falhas de rede, ele reutiliza a última resposta disponível. Na primeira visita offline, a busca, a filtragem e as fraquezas usam o catálogo de reserva. As ilustrações dependem da rede ou do cache do navegador.
+O serviço compartilha requisições simultâneas para o mesmo Pokémon, aplica tempo limite e reutiliza respostas recentes. A interface mostra o catálogo local primeiro e atualiza os dados quando a API está disponível.
 
 ## Verificação
 
-Na raiz do projeto, execute `node --test tests/pokeapi.test.cjs` para verificar o serviço com respostas simuladas e as regras de dano. O Node.js é usado apenas nessa verificação.
+Na raiz do projeto, execute:
 
-Para conferir a integração no navegador, busque **Charizard** ou **#006** e abra a ficha. Verifique os tipos Fogo e Voador, seis atributos e a fraqueza Pedra ×4. Na aba Rede das ferramentas do navegador, procure as consultas a `pokedex/kanto/`, `pokemon/6/`, `type/fire/` e `type/flying/` na primeira visita.
+```bash
+node --test tests/pokeapi.test.cjs
+```
+
+Para conferir a integração manualmente, busque `Charizard` ou `#006` e abra a ficha. A ficha deve exibir os tipos Fogo e Voador, seis atributos e a fraqueza Pedra ×4.
+
+## Fonte
 
 [Documentação oficial da PokéAPI](https://pokeapi.co/docs/v2)
