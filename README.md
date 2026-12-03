@@ -36,18 +36,6 @@ O cabeçalho usa a logo da Pokédex. O catálogo possui busca, filtro por tipo e
 
 ![Ficha detalhada real do Charizard](docs/screenshots/ficha-charizard.png)
 
-### Visão completa do catálogo no modo escuro
-
-![Catálogo completo no modo escuro](docs/screenshots/catalogo-escuro-completo.png)
-
-### Detalhe visual do destaque da página
-
-![Destaque do Pikachu](docs/screenshots/detalhe-hero-pikachu.png)
-
-### README com os prints publicados
-
-![README com prints reais da aplicação](docs/screenshots/readme-com-prints.png)
-
 Os prints reais ficam dentro de `docs/screenshots/`, para aparecerem no VS Code e também quando o projeto for publicado em um repositório Git. Os SVGs antigos foram mantidos apenas como referência histórica e não são mais usados nesta documentação.
 
 ## Arquitetura
